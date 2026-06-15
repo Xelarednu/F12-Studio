@@ -149,7 +149,9 @@ class ClientsController extends Controller
         $client = Client::where("id", $clientData->id)->first();
 
         $selectedPhotoIds = Selected_photo::where('client_id', $client->id)->pluck('photo_id')->toArray();
-
+        
+        
+        
         $photos = Client_photo::whereIn('id', $selectedPhotoIds)->paginate(5)->through(function ($photo) {
                 $imagePath = public_path("images/clientPhotos" . $photo->file_name);
                 $imageInfo = file_exists($imagePath) ? getimagesize($imagePath) : null;

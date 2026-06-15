@@ -13,7 +13,7 @@ class Selected_photo extends Model
 
     public $timestamps = false;
 
-    protected $fillable = ["is_selected"];
+    protected $fillable = ["is_selected", "size", "quantity", "price"];
 
     public function client_photo() {
         return $this -> belongsTo(Client_photo::class, "photo_id");
